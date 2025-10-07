@@ -1,0 +1,23 @@
+<div class="container">
+    <div class="row">
+        <form [formGroup]="signInForm" (submit)="signIn()">
+            <div formGroupName="userData">
+                <div class="form-group">
+                    <label for="username">user name</label>
+                    <input class="form-control" type="text" formControlName="username" id="username" />
+                    @if (!signInForm.get('userData.username')?.valid && signInForm.get('userData.username')?.touched){
+                    <p>please enter user name</p>
+                    }
+                </div>
+                <div class="form-group">
+                    <label for="password">password</label>
+                    <input class="form-control" type="text" formControlName="password" id="password" />
+                </div>
+            </div>
+            <div class="form-group">
+                <button class="btn btn-success" type="submit" [disabled]="!signInForm.valid" value="sign in">sign
+                    in</button>
+            </div>
+        </form>
+    </div>
+</div>

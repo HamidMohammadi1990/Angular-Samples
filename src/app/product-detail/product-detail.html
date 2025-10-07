@@ -1,0 +1,18 @@
+@if (this.product)
+{
+    <p>This id is : {{ this.product.Id }}</p>
+    <p>This name is : {{ this.product.Name }}</p>
+    <p>This price is : {{ this.product.Price }}</p>
+
+    <p>Product Details:</p>
+
+    <router-outlet></router-outlet>
+
+    <button class="btn btn-danger" (click)="goBack()">back</button>
+    <button class="btn btn-danger" (click)="showComments()">show comments</button>
+    <button class="btn btn-danger" (click)="showProperties()">show properties</button>
+} 
+@else 
+{
+    <p>product not found ..!</p>
+}

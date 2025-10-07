@@ -1,0 +1,84 @@
+<div class="container">
+    <div class="row">
+        <!-- <app-header></app-header> -->
+
+        <!-- <div app-header></div> -->
+
+        <button (click)="unSubscribeTimer()">cancel timer</button>
+        <button (click)="subscribeTimer()">start timer</button>
+
+        <div *ngFor="let server of servers; let i = index;" [ngClass]="{ 'white-text' : i > 2 }"
+            [ngStyle]="{ backgroundColor: i > 2 ? 'red' : 'blue' }" class="app-header"></div>
+
+        @if(false)
+        {
+        <p>Hi, My name is angular</p>
+        }
+
+
+        <p>Search:</p>
+        <input type="text" class="form-control" [(ngModel)]="searchProduct" />
+        <hr />
+        <app-product *ngFor="let product of products | filter: 'Name' : this.searchProduct" [product]="product"
+            [ngStyle]="{ backgroundColor: isSelected(product.Id) ? 'lightgreen' : '' }">
+        </app-product>
+
+        <button class="btn btn-danger" (click)="ClickBtnEvent($event)">Add Item ...!</button>
+
+        <app-register (registerEvent)="onRegister($event)"></app-register>
+
+        <p [appHighlight]="'lightgreen'">Highlight me with basic directive!</p>
+        <p RendererBaseHighLight [defaultColor]="'green'" [hoverColor]="'blue'">Highlight me with renderer directive!
+        </p>
+
+        <P>users :</P>
+        @for (user of this.users; track $index)
+        {
+        <app-user [model]="user"></app-user>
+        }
+
+        <p *hideAfter="5000; then placeHolder">
+            Clean After Any Seconds
+        </p>
+
+        <ng-template #placeHolder>
+            <p>
+                this text showing after any seconds
+            </p>
+        </ng-template>
+
+        <div *ngSwitch="numberForSwitch">
+            <p *ngSwitchCase="4">4</p>
+            <p *ngSwitchCase="5">4</p>
+            <p *ngSwitchCase="6">4</p>
+            <p *ngSwitchCase="7">4</p>
+            <p *ngSwitchCase="8">4</p>
+            <p *ngSwitchDefault="">default number is 700</p>
+        </div>
+
+        @switch (this.numberForSwitch) {
+        @case (6) {
+        <p>4</p>
+        }
+        @case (5) {
+        <P>5</P>
+        }
+        @default {
+        <p>default number</p>
+        }
+        }
+
+        <button (click)="getData()">log fake data</button>
+    </div>
+</div>
+
+<nav>
+    <a routerLink="register" routerLinkActive="active">Register</a>
+</nav>
+
+<router-outlet />
+
+
+
+<p>Sign in</p>
+<app-sign-in></app-sign-in>

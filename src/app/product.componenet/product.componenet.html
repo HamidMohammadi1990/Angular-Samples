@@ -1,0 +1,10 @@
+<p>--------------------------------------------------------------------------------------------</p>
+
+<div class="product-wrapper">
+    <p>Product Id: {{ product.Id }}</p>
+    <p>Product Name: {{ product.Name | shorten:4 | uppercase }}</p>
+    <p>Product Price: {{ product.Price | number }}</p>
+    <a routerLink="/product/{{ product.Id }}" class="btn btn-info">detail</a>
+</div>
+
+<!-- <p>--------------------------------------------------------------------------------------------</p> -->
